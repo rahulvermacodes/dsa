@@ -1,19 +1,19 @@
 # DSA Learning Hub
 
-A beautiful GitHub Pages website that turns ChatGPT conversations into rich, interactive learning pages for Data Structures & Algorithms.
+A beautiful GitHub Pages website that turns curated conversations into rich, interactive learning pages for Data Structures & Algorithms.
 
 ## 🌐 Live Site
 
-Visit: `https://[your-username].github.io/dsa`
+Visit: `https://rahulvermacodes.github.io/dsa`
 
 ## 📚 Topics
 
-| Topic | Status | Source Chat |
-|-------|--------|-------------|
-| [Binary Search for Beginners](./binary-search/) | ✅ Live | [ChatGPT](https://chatgpt.com/share/6a301edf-6be0-83ee-99bb-32f293e2f899) |
-| Trees & Recursion | 🔜 Coming Soon | — |
-| Dynamic Programming | 🔜 Coming Soon | — |
-| Graphs | 🔜 Coming Soon | — |
+| Topic | Status |
+|-------|--------|
+| [Binary Search for Beginners](./binary-search/) | ✅ Live |
+| Trees & Recursion | 🔜 Coming Soon |
+| Dynamic Programming | 🔜 Coming Soon |
+| Graphs | 🔜 Coming Soon |
 
 ## 🚀 Setup for GitHub Pages
 
