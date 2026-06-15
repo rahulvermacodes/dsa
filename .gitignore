@@ -1,0 +1,23 @@
+# ============================================
+# Secret & Private Data — NEVER push these
+# ============================================
+secrets.json
+secrets.js
+secrets.env
+.env
+.env.*
+config.secret.*
+private/
+
+# GitHub Tokens / API Keys
+*.token
+*.key
+*.pem
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/settings.json
+.idea/
