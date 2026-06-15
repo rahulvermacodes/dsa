@@ -658,3 +658,99 @@
   opacity: 0.4;
   cursor: default;
 }
+
+/* ================================================
+   CHAPTER PAGE — Responsive / Mobile
+   ================================================ */
+
+/* Tablet (≤900px) — already hides sidebar */
+@media (max-width: 900px) {
+  .content-layout   { grid-template-columns: 1fr; gap: 0; }
+  .toc-sidebar      { display: none; }
+  .chapter-main     { padding: 40px 0 80px; }
+}
+
+/* Mobile (≤600px) */
+@media (max-width: 600px) {
+
+  /* Page Hero */
+  .page-hero        { padding: 48px 0 40px; }
+  .topic-emoji      { font-size: 2.2rem; margin-bottom: 12px; }
+  .page-title       { font-size: 1.8rem; margin-bottom: 16px; }
+  .page-subtitle    { font-size: 0.95rem; margin-bottom: 20px; }
+  .page-meta        { gap: 12px; }
+  .meta-item        { font-size: 0.78rem; }
+  .back-link        { margin-bottom: 24px; }
+
+  /* Chapter nav bar */
+  .chapter-nav-bar        { padding: 8px 0; top: 56px; }
+  .chapter-nav-label      { display: none; } /* more space for numbers */
+  .chapter-nav-links a    { width: 28px; height: 28px; font-size: 0.72rem; }
+
+  /* Chapter content */
+  .chapter-main     { padding: 32px 0 64px; }
+  .chapter          { margin-bottom: 56px; }
+  .chapter-title    { font-size: 1.4rem; margin-bottom: 24px; }
+  .chapter-intro    { font-size: 0.88rem; padding: 12px 16px; }
+
+  /* Dialogue — full width bubbles, smaller avatars */
+  .message          { gap: 10px; }
+  .message-avatar   { width: 28px; height: 28px; font-size: 0.72rem; }
+  .message-bubble   { max-width: 88%; padding: 12px 14px; font-size: 0.88rem; line-height: 1.7; }
+
+  /* Code blocks */
+  .code-block       { font-size: 0.76rem; }
+  .code-block pre   { padding: 12px 14px; }
+  .code-block--large pre { padding: 14px 16px; }
+  .code-header-bar  { padding: 8px 12px; }
+  .code-filename    { font-size: 0.72rem; }
+  .copy-btn         { font-size: 0.7rem; padding: 3px 8px; }
+
+  /* Q&A */
+  .qa-list          { gap: 20px; }
+  .qa-q             { font-size: 0.92rem; padding: 14px 16px 12px; }
+  .qa-a             { padding: 14px 16px; font-size: 0.86rem; }
+
+  /* Two-column code */
+  .two-col-code     { grid-template-columns: 1fr; gap: 12px; }
+
+  /* Golden questions */
+  .golden-q         { padding: 16px; gap: 14px; }
+  .gq-number        { width: 32px; height: 32px; font-size: 1rem; }
+  .gq-content h4    { font-size: 0.88rem; }
+  .gq-content p     { font-size: 0.82rem; }
+
+  /* Keywords */
+  .keyword          { font-size: 0.76rem; padding: 5px 10px; }
+  .signal-words h3,
+  .problems-list h3 { font-size: 1rem; }
+
+  /* One sentence card */
+  .one-sentence-card { padding: 24px 20px; margin: 28px 0; border-radius: var(--radius-md); }
+  .os-quote          { font-size: 1rem; line-height: 1.7; }
+
+  /* Problems grid */
+  .problem-items    { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .problem-item     { padding: 10px 12px; font-size: 0.82rem; }
+
+  /* Bottom nav */
+  .chapter-nav-bottom {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 48px;
+    gap: 10px;
+  }
+  .nav-btn {
+    text-align: center;
+    padding: 12px 16px;
+    font-size: 0.84rem;
+  }
+}
+
+/* Very small (≤380px) */
+@media (max-width: 380px) {
+  .page-title       { font-size: 1.5rem; }
+  .message-bubble   { max-width: 94%; font-size: 0.84rem; }
+  .problem-items    { grid-template-columns: 1fr; }
+  .chapter-nav-links a { width: 24px; height: 24px; font-size: 0.68rem; }
+}
