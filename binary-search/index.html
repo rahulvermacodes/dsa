@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Binary Search for Beginners — DSA Hub</title>
+  <meta name="description" content="A beginner's journey to understanding Binary Search through storytelling. From confusion to clarity in 13 chapters." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <link rel="stylesheet" href="../assets/css/chapter.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('dsa-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <!-- Animated background -->
+  <div class="bg-grid"></div>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="../" class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">DSA Hub</span>
+      </a>
+      <div class="nav-links">
+        <a href="../">← All Topics</a>
+        <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle theme">
+          <span class="icon-sun">☀️</span>
+          <span class="icon-moon">🌙</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <a href="../" class="back-link">← Back to topics</a>
+      <div class="page-hero-inner">
+        <div class="topic-emoji">🔍</div>
+        <div class="topic-badge">Beginner Friendly</div>
+        <h1 class="page-title">Binary Search<br /><span class="gradient-text">for Beginners</span></h1>
+        <p class="page-subtitle">
+          A complete story — from "why do I even need this?" to confidently identifying binary search problems in the wild.
+        </p>
+        <div class="page-meta">
+          <span class="meta-item">📖 13 Chapters</span>
+          <span class="meta-item">⏱ ~25 min read</span>
+          <span class="meta-item">🎯 O(log n)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter Navigation -->
+  <div class="chapter-nav-bar">
+    <div class="container">
+      <div class="chapter-nav-inner">
+        <span class="chapter-nav-label">Jump to:</span>
+        <div class="chapter-nav-links">
+          <a href="#ch1">1</a><a href="#ch2">2</a><a href="#ch3">3</a>
+          <a href="#ch4">4</a><a href="#ch5">5</a><a href="#ch6">6</a>
+          <a href="#ch7">7</a><a href="#ch8">8</a><a href="#ch9">9</a>
+          <a href="#ch10">10</a><a href="#ch11">11</a><a href="#ch12">12</a>
+          <a href="#ch13">13</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <main class="chapter-main">
+    <div class="container">
+      <div class="content-layout">
+
+        <!-- Sidebar TOC -->
+        <aside class="toc-sidebar" id="toc">
+          <div class="toc-inner">
+            <p class="toc-label">Contents</p>
+            <nav class="toc-nav">
+              <a href="#ch1" class="toc-link">Chapter 1 — Why Another Search?</a>
+              <a href="#ch2" class="toc-link">Chapter 2 — The First Question</a>
+              <a href="#ch3" class="toc-link">Chapter 3 — Think Like a Human</a>
+              <a href="#ch4" class="toc-link">Chapter 4 — The Hidden Superpower</a>
+              <a href="#ch5" class="toc-link">Chapter 5 — Why Middle is Magical</a>
+              <a href="#ch6" class="toc-link">Chapter 6 — Back to Arrays</a>
+              <a href="#ch7" class="toc-link">Chapter 7 — Binary Search is Born</a>
+              <a href="#ch8" class="toc-link">Chapter 8 — What Makes It Work</a>
+              <a href="#ch9" class="toc-link">Chapter 9 — The Real Definition</a>
+              <a href="#ch10" class="toc-link">Chapter 10 — Q&amp;A Thread</a>
+              <a href="#ch11" class="toc-link">Chapter 11 — The Code</a>
+              <a href="#ch12" class="toc-link">Chapter 12 — Binary Search on Answer</a>
+              <a href="#ch13" class="toc-link">Chapter 13 — Golden Questions</a>
+            </nav>
+          </div>
+        </aside>
+
+        <!-- Main Content -->
+        <article class="chapter-content">
+
+          <!-- Chapter 1 -->
+          <section class="chapter" id="ch1">
+            <div class="chapter-label">Chapter 1</div>
+            <h2 class="chapter-title">Why Do We Need Another Search Algorithm?</h2>
+
+            <div class="dialogue">
+              <div class="message message--student">
+                <div class="message-avatar student-avatar">S</div>
+                <div class="message-bubble">
+                  <p>I know how to find a number in an array.</p>
+                  <p>I start from the first element and keep checking.</p>
+                  <p>Why do I need Binary Search?</p>
+                </div>
+              </div>
+
+              <div class="message message--teacher">
+                <div class="message-avatar teacher-avatar">T</div>
+                <div class="message-bubble">
+                  <p>Good question.</p>
+                  <p>Let's imagine this array:</p>
+                  <div class="code-block">
+                    <div class="code-lang">text</div>
+                    <pre><code>[2, 5, 8, 12, 16, 23, 38, 56, 72]</code></pre>
+                  </div>
+                  <p>Find <code>56</code>. How would you do it?</p>
+                </div>
+              </div>
+
+              <div class="message message--student">
+                <div class="message-avatar student-avatar">S</div>
+                <div class="message-bubble">
+                  <p>I would start from the beginning.</p>
+                  <div class="code-block">
+                    <pre><code>2
+5
+8
+12
+16
+23
+38
+56</code></pre>
+                  </div>
+                  <p>Found it.</p>
+                </div>
+              </div>
+
+              <div class="message message--teacher">
+                <div class="message-avatar teacher-avatar">T</div>
+                <div class="message-bubble">
+                  <p>Perfect. Now imagine the array contains:</p>
+                  <div class="code-block">
+                    <pre><code>1,000,000 numbers</code></pre>
+                  </div>
+                  <p>And the target is near the end. What happens?</p>
+                </div>
+              </div>
+
+              <div class="message message--student">
+                <div class="message-avatar student-avatar">S</div>
+                <div class="message-bubble">
+                  <p>I may have to check almost all numbers.</p>
+                </div>
+              </div>
+
+              <div class="message message--teacher">
+                <div class="message-avatar teacher-avatar">T</div>
+                <div class="message-bubble">
+                  <p>Exactly. Your method works. But it becomes slow when data grows.</p>
+                  <div class="insight-box">
+                    <span class="insight-icon">💡</span>
+                    <span>Linear Search = check every element. Binary Search = eliminate half each time.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Chapter 2 -->
+          <section class="chapter" id="ch2">
+            <div class="chapter-label">Chapter 2</div>
+            <h2 class="chapter-title">The First Important Question</h2>
+
+            <div class="dialogue">
+              <div class="message message--teacher">
+                <div class="message-avatar teacher-avatar">T</div>
+                <div class="message-bubble">
+                  <p>Suppose I tell you something special. The array is sorted:</p>
+                  <div class="code-block">
+                    <pre><code>[2, 5, 8, 12, 16, 23, 38, 56, 72]</code></pre>
+                  </div>
+                  <p>Does that information help?</p>
+                </div>
+              </div>
+
+              <div class="message message--student">
+                <div class="message-avatar student-avatar">S</div>
+                <div class="message-bubble">
+                  <p>Maybe. But I'm not sure how.</p>
+                </div>
+              </div>
+
+              <div class="message message--teacher">
+                <div class="message-avatar teacher-avatar">T</div>
+                <div class="message-bubble">
+                  <p>That's normal. Most beginners don't immediately see why sorting is powerful. Let's explore.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Chapter 3 -->
+          <section class="chapter" id="ch3">
+            <div class="chapter-label">Chapter 3</div>
+            <h2 class="chapter-title">Think Like a Human</h2>
+
+            <div class="dialogue">
+              <div class="message message--teacher">
+                <div class="message-avatar teacher-avatar">T</div>
+                <div class="message-bubble">
+                  <p>Imagine I ask you to guess a number between 1 and 100.</p>
+                  <p>You can ask me questions. What's your first guess?</p>
+                </div>
+              </div>
+
+              <div class="message message--student">
+                <div class="message-avatar student-avatar">S</div>
+                <div class="message-bubble">50.</div>
+              </div>
+
+              <div class="message message--teacher">
+                <div class="message-avatar teacher-avatar">T</div>
+                <div class="message-bubble"><p>Why not 1?</p></div>
+              </div>
+
+              <div class="message message--student">
+                <div class="message-avatar student-avatar">S</div>
+                <div class="message-bubble">Because 50 is in the middle.</div>
+              </div>
+
+              <div class="message message--teacher">
+                <div class="message-avatar teacher-avatar">T</div>
+                <div class="message-bubble"><p>Interesting. Why middle?</p></div>
+              </div>
+
+              <div class="message message--student">
+                <div class="message-avatar student-avatar">S</div>
+                <div class="message-bubble">
+                  <p>Because if the answer is bigger than 50, I can ignore everything below 50.</p>
+                  <p>And if it's smaller, I can ignore everything above 50.</p>
+                </div>
+              </div>
+
+              <div class="message message--teacher">
+                <div class="message-avatar teacher-avatar">T</div>
+                <div class="message-bubble">
+                  <p>Exactly!</p>
+                  <div class="insight-box highlight">
+                    <span class="insight-icon">🎉</span>
+                    <strong>You just invented Binary Search. Without realizing it.</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Chapter 4 -->
+          <section class="chapter" id="ch4">
+            <div class="chapter-label">Chapter 4</div>
+            <h2 class="chapter-title">The Hidden Superpower</h2>
+
+            <div class="dialogue">
+              <div class="message message--teacher">
+                <div class="message-avatar teacher-avatar">T</div>
+                <div class="message-bubble">
+                  <p>Let's say the answer is 83. You guessed:</p>
+                  <div class="code-block"><pre><code>50</code></pre></div>
+                  <p>I say: <strong>Higher.</strong> How many numbers did you eliminate?</p>
+                </div>
+              </div>
+
+              <div class="message message--student">
+                <div class="message-avatar student-avatar">S</div>
+                <div class="message-bubble">Everything from 1 to 50.</div>
+              </div>
+
+              <div class="message message--teacher">
+                <div class="message-avatar teacher-avatar">T</div>
+                <div class="message-bubble"><p>How many numbers is that?</p></div>
+              </div>
+
+              <div class="message message--student">
+                <div class="message-avatar student-avatar">S</div>
+                <div class="message-bubble">50 numbers.</div>
+              </div>
+
+              <div class="message message--teacher">
+                <div class="message-avatar teacher-avatar">T</div>
+                <div class="message-bubble">
+                  <div class="insight-box">
+                    <span class="insight-icon">⚡</span>
+                    <span>With <strong>one question</strong>, you eliminated 50 numbers. Amazing, right?</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Chapter 5 -->
+          <section class="chapter" id="ch5">
+            <div class="chapter-label">Chapter 5</div>
+            <h2 class="chapter-title">Why Middle Is Magical</h2>
+
+            <div class="dialogue">
+              <div class="message message--student">
+                <div class="message-avatar student-avatar">S</div>
+                <div class="message-bubble">Why do we always choose the middle?</div>
+              </div>
+
+              <div class="message message--teacher">
+                <div class="message-avatar teacher-avatar">T</div>
+                <div class="message-bubble">
+                  <p>Let's think. Suppose you choose <code>10</code> instead of <code>50</code>.</p>
+                  <p>If I say Higher, how much information did you gain?</p>
+                </div>
+              </div>
+
+              <div class="message message--student">
+                <div class="message-avatar student-avatar">S</div>
+                <div class="message-bubble">Not much. I only removed 1–10.</div>
+              </div>
+
+              <div class="message message--teacher">
+                <div class="message-avatar teacher-avatar">T</div>
+                <div class="message-bubble">
+                  <p>Correct. Now suppose you choose 50. If I say higher or lower, you remove roughly half.</p>
+                  <div class="insight-box">
+                    <span class="insight-icon">🎯</span>
+                    <span>Middle gives the biggest reduction. That's why Binary Search always loves the middle.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Chapter 6 -->
+          <section class="chapter" id="ch6">
+            <div class="chapter-label">Chapter 6</div>
+            <h2 class="chapter-title">Bringing It Back to Arrays</h2>
+
+            <div class="dialogue">
+              <div class="message message--teacher">
+                <div class="message-avatar teacher-avatar">T</div>
+                <div class="message-bubble">
+                  <p>Now look again:</p>
+                  <div class="code-block"><pre><code>[2, 5, 8, 12, 16, 23, 38, 56, 72]</code></pre></div>
+                  <p>Find <code>56</code>. What is the middle?</p>
+                </div>
+              </div>
+
+              <div class="message message--student">
+                <div class="message-avatar student-avatar">S</div>
+                <div class="message-bubble"><div class="code-block"><pre><code>16</code></pre></div></div>
+              </div>
+
+              <div class="message message--teacher">
+                <div class="message-avatar teacher-avatar">T</div>
+                <div class="message-bubble">
+                  <p>Compare: <code>56 &gt; 16</code></p>
+                  <p>Now think carefully. Can 56 exist on the left side?</p>
+                  <div class="code-block"><pre><code>2  5  8  12</code></pre></div>
+                </div>
+              </div>
+
+              <div class="message message--student">
+                <div class="message-avatar student-avatar">S</div>
+                <div class="message-bubble">No. Because everything there is smaller than 16.</div>
+              </div>
+
+              <div class="message message--teacher">
+                <div class="message-avatar teacher-avatar">T</div>
+                <div class="message-bubble">
+                  <p>Exactly. <strong>So we throw away half the array.</strong></p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Chapter 7 -->
+          <section class="chapter" id="ch7">
+            <div class="chapter-label">Chapter 7</div>
+            <h2 class="chapter-title">The Moment Binary Search Is Born</h2>
+
+            <div class="dialogue">
+              <div class="message message--teacher">
+                <div class="message-avatar teacher-avatar">T</div>
+                <div class="message-bubble">
+                  <p>Let's continue. Remaining:</p>
+                  <div class="code-block"><pre><code>23  38  56  72</code></pre></div>
+                  <p>Middle: <code>38</code>. Compare: <code>56 &gt; 38</code>. Can 56 be on the left?</p>
+                </div>
+              </div>
+
+              <div class="message message--student">
+                <div class="message-avatar student-avatar">S</div>
+                <div class="message-bubble">No. Everything there is smaller.</div>
+              </div>
+
+              <div class="message message--teacher">
+                <div class="message-avatar teacher-avatar">T</div>
+                <div class="message-bubble">
+                  <p>Throw away half again. Remaining:</p>
+                  <div class="code-block"><pre><code>56  72</code></pre></div>
+                  <p>Middle: <code>56</code>. <strong>Found.</strong></p>
+                </div>
+              </div>
+
+              <div class="message message--student">
+                <div class="message-avatar student-avatar">S</div>
+                <div class="message-bubble">
+                  <p>Wait. I checked only <strong>3 numbers</strong>.</p>
+                </div>
+              </div>
+
+              <div class="message message--teacher">
+                <div class="message-avatar teacher-avatar">T</div>
+                <div class="message-bubble">
+                  <div class="insight-box highlight">
+                    <span class="insight-icon">✨</span>
+                    <strong>Exactly. That's the magic.</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Chapter 8 -->
+          <section class="chapter" id="ch8">
+            <div class="chapter-label">Chapter 8</div>
+            <h2 class="chapter-title">What Makes This Possible?</h2>
+
+            <div class="dialogue">
+              <div class="message message--teacher">
+                <div class="message-avatar teacher-avatar">T</div>
+                <div class="message-bubble">
+                  <p>Let's identify the real reason Binary Search works. Is it because of the middle?</p>
+                </div>
+              </div>
+              <div class="message message--student">
+                <div class="message-avatar student-avatar">S</div>
+                <div class="message-bubble">Maybe?</div>
+              </div>
+              <div class="message message--teacher">
+                <div class="message-avatar teacher-avatar">T</div>
+                <div class="message-bubble">
+                  <p>Not exactly. Middle is only a tool. The real reason is:</p>
+                  <div class="insight-box highlight">
+                    <span class="insight-icon">🔑</span>
+                    <strong>The array is sorted.</strong>
+                  </div>
+                  <p>Because it's sorted, one comparison tells us which side can <em>never</em> contain the answer. Without sorting, we cannot safely throw away half.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Chapter 9 -->
+          <section class="chapter" id="ch9">
+            <div class="chapter-label">Chapter 9</div>
+            <h2 class="chapter-title">The Biggest Beginner Mistake</h2>
+
+            <div class="dialogue">
+              <div class="message message--student">
+                <div class="message-avatar student-avatar">S</div>
+                <div class="message-bubble">So Binary Search means searching in a sorted array?</div>
+              </div>
+              <div class="message message--teacher">
+                <div class="message-avatar teacher-avatar">T</div>
+                <div class="message-bubble">
+                  <p>Not quite. This is where most people get stuck.</p>
+                  <p><strong>Binary Search is actually much bigger.</strong></p>
+                  <p>Searching in a sorted array is only the first application.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="insight-box" style="margin-top:24px">
+              <span class="insight-icon">🚧</span>
+              <span>The real definition of Binary Search is <em>finding a boundary</em>. Let's explore this...</span>
+            </div>
+          </section>
+
+          <!-- Chapter 10 -->
+          <section class="chapter" id="ch10">
+            <div class="chapter-label">Chapter 10 — Q&amp;A Thread</div>
+            <h2 class="chapter-title">Binary Search — Complete Q&amp;A</h2>
+            <p class="chapter-intro">
+              This section is a structured Q&amp;A thread — every question a beginner would naturally ask, with clear answers.
+            </p>
+
+            <div class="qa-list">
+
+              <div class="qa-item">
+                <h3 class="qa-q">1. What problem does Binary Search solve?</h3>
+                <div class="qa-a">
+                  <p>Imagine you have a sorted array:</p>
+                  <div class="code-block"><pre><code>[1, 3, 5, 7, 9, 11, 13]</code></pre></div>
+                  <p>You need to find <code>11</code>. One way is to start from the beginning:</p>
+                  <div class="code-block"><pre><code>1 → 3 → 5 → 7 → 9 → 11</code></pre></div>
+                  <p>This is called <strong>Linear Search</strong>. In the worst case, you may check every element. For very large arrays, this becomes slow.</p>
+                  <p><strong>Binary Search</strong> solves this by eliminating half of the remaining elements in every step.</p>
+                </div>
+              </div>
+
+              <div class="qa-item">
+                <h3 class="qa-q">2. What is the main intuition?</h3>
+                <div class="qa-a">
+                  <p>Think of searching a word in a dictionary. Do you start from page 1? No. You open somewhere near the middle.</p>
+                  <ul class="qa-list-items">
+                    <li>If the word comes after that page → ignore the first half</li>
+                    <li>If it comes before → ignore the second half</li>
+                  </ul>
+                  <p>Each decision removes half of the search space. <strong>That is Binary Search.</strong></p>
+                </div>
+              </div>
+
+              <div class="qa-item">
+                <h3 class="qa-q">3. Can Binary Search work on any array?</h3>
+                <div class="qa-a">
+                  <p>No. The data must be <strong>sorted</strong> (or have a monotonic property).</p>
+                  <div class="two-col-code">
+                    <div>
+                      <p class="code-label success">Sorted ✅</p>
+                      <div class="code-block"><pre><code>[1, 3, 5, 7, 9, 11]</code></pre></div>
+                    </div>
+                    <div>
+                      <p class="code-label error">Not sorted ❌</p>
+                      <div class="code-block"><pre><code>[7, 2, 11, 1, 9]</code></pre></div>
+                    </div>
+                  </div>
+                  <p>Without order, you cannot decide which half to discard.</p>
+                </div>
+              </div>
+
+              <div class="qa-item">
+                <h3 class="qa-q">4. Why can't Binary Search work on an unsorted array?</h3>
+                <div class="qa-a">
+                  <div class="code-block"><pre><code>[8, 2, 15, 1, 10]  → Target = 10, Middle = 15</code></pre></div>
+                  <p>Since <code>10 &lt; 15</code>, should you move left? Maybe. But what if 10 is on the right? You don't know.</p>
+                  <p>There is no information that helps eliminate half. So Binary Search breaks.</p>
+                </div>
+              </div>
+
+              <div class="qa-item">
+                <h3 class="qa-q">5. How do we choose the middle?</h3>
+                <div class="qa-a">
+                  <p>Maintain two pointers and calculate mid:</p>
+                  <div class="code-block">
+                    <div class="code-lang">text</div>
+                    <pre><code>left = 0
+right = n - 1
+mid  = (left + right) / 2</code></pre>
+                  </div>
+                  <p>Example: array of size 7</p>
+                  <div class="code-block"><pre><code>Index:  0  1  2  3  4  5  6
+Value:  1  3  5  7  9  11 13
+
+left = 0, right = 6, mid = 3
+Value at index 3: 7</code></pre></div>
+                </div>
+              </div>
+
+              <div class="qa-item">
+                <h3 class="qa-q">6. After finding mid, what's next?</h3>
+                <div class="qa-a">
+                  <p>Three possibilities:</p>
+                  <div class="code-block"><pre><code>arr[mid] == target  →  Found it!
+arr[mid]  &lt; target  →  Search right half (left = mid + 1)
+arr[mid]  &gt; target  →  Search left half  (right = mid - 1)</code></pre></div>
+                </div>
+              </div>
+
+              <div class="qa-item">
+                <h3 class="qa-q">7. Walk through a complete example</h3>
+                <div class="qa-a">
+                  <p>Find <code>13</code> in <code>[1, 3, 5, 7, 9, 11, 13]</code></p>
+                  <div class="steps-visual">
+                    <div class="step-item">
+                      <div class="step-num">Step 1</div>
+                      <div class="code-block"><pre><code>left=0, right=6, mid=3, value=7
+13 &gt; 7  →  move right  →  left=4</code></pre></div>
+                    </div>
+                    <div class="step-item">
+                      <div class="step-num">Step 2</div>
+                      <div class="code-block"><pre><code>left=4, right=6, mid=5, value=11
+13 &gt; 11  →  move right  →  left=6</code></pre></div>
+                    </div>
+                    <div class="step-item found">
+                      <div class="step-num">Step 3</div>
+                      <div class="code-block"><pre><code>left=6, right=6, mid=6, value=13
+13 == 13  →  FOUND! ✓</code></pre></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="qa-item">
+                <h3 class="qa-q">8. When do we stop searching?</h3>
+                <div class="qa-a">
+                  <p>Continue while <code>left &lt;= right</code>. Once <code>left &gt; right</code>, there is no valid search space left — target does not exist.</p>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- Chapter 11 -->
+          <section class="chapter" id="ch11">
+            <div class="chapter-label">Chapter 11</div>
+            <h2 class="chapter-title">The Code</h2>
+
+            <div class="code-block code-block--large">
+              <div class="code-header-bar">
+                <div class="code-dots">
+                  <span class="dot red"></span>
+                  <span class="dot yellow"></span>
+                  <span class="dot green"></span>
+                </div>
+                <span class="code-filename">binary_search.cpp</span>
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code><span class="c-keyword">int</span> <span class="c-func">binarySearch</span>(<span class="c-keyword">vector</span>&lt;<span class="c-keyword">int</span>&gt;&amp; arr, <span class="c-keyword">int</span> target) {
+    <span class="c-keyword">int</span> left  = <span class="c-num">0</span>;
+    <span class="c-keyword">int</span> right = arr.<span class="c-func">size</span>() - <span class="c-num">1</span>;
+
+    <span class="c-keyword">while</span> (left &lt;= right) {
+
+        <span class="c-comment">// Safe mid calculation (avoids integer overflow)</span>
+        <span class="c-keyword">int</span> mid = left + (right - left) / <span class="c-num">2</span>;
+
+        <span class="c-keyword">if</span> (arr[mid] == target)
+            <span class="c-keyword">return</span> mid;         <span class="c-comment">// Found</span>
+
+        <span class="c-keyword">else if</span> (arr[mid] &lt; target)
+            left = mid + <span class="c-num">1</span>;     <span class="c-comment">// Go right</span>
+
+        <span class="c-keyword">else</span>
+            right = mid - <span class="c-num">1</span>;    <span class="c-comment">// Go left</span>
+    }
+
+    <span class="c-keyword">return</span> <span class="c-num">-1</span>;             <span class="c-comment">// Not found</span>
+}</code></pre>
+            </div>
+
+            <div class="qa-item">
+              <h3 class="qa-q">Why use <code>left + (right - left) / 2</code> instead of <code>(left + right) / 2</code>?</h3>
+              <div class="qa-a">
+                <p>For very large numbers, <code>left + right</code> can overflow the integer range. The safer formula is the industry standard.</p>
+                <div class="code-block"><pre><code>// Dangerous (can overflow):
+mid = (left + right) / 2
+
+// Safe (industry standard):
+mid = left + (right - left) / 2</code></pre></div>
+              </div>
+            </div>
+
+            <div class="insight-box" style="margin-top:24px">
+              <span class="insight-icon">⏱</span>
+              <span><strong>Time Complexity: O(log n)</strong> — each step halves the search space. For 1,000,000 elements, you need at most 20 comparisons.</span>
+            </div>
+          </section>
+
+          <!-- Chapter 12 -->
+          <section class="chapter" id="ch12">
+            <div class="chapter-label">Chapter 12</div>
+            <h2 class="chapter-title">Binary Search on Answer Space</h2>
+
+            <div class="dialogue">
+              <div class="message message--teacher">
+                <div class="message-avatar teacher-avatar">T</div>
+                <div class="message-bubble">
+                  <p>Suppose I ask: <em>What's the smallest speed needed to finish eating bananas in 8 hours?</em></p>
+                  <p>Let's test speeds:</p>
+                  <div class="code-block"><pre><code>Speed = 1  →  No
+Speed = 2  →  No
+Speed = 3  →  No
+Speed = 4  →  Yes ✓
+Speed = 5  →  Yes
+Speed = 6  →  Yes</code></pre></div>
+                  <p>Do you see a pattern?</p>
+                </div>
+              </div>
+              <div class="message message--student">
+                <div class="message-avatar student-avatar">S</div>
+                <div class="message-bubble">
+                  <div class="code-block"><pre><code>F  F  F  T  T  T</code></pre></div>
+                </div>
+              </div>
+              <div class="message message--teacher">
+                <div class="message-avatar teacher-avatar">T</div>
+                <div class="message-bubble">
+                  <p>Exactly! This is the <strong>most important pattern in Binary Search:</strong></p>
+                  <div class="code-block"><pre><code>F  F  F  F  T  T  T  T</code></pre></div>
+                  <p>We want the <strong>first True</strong>. Binary Search can find it because once True starts, it never becomes False again. There is a <em>transition point</em>.</p>
+                  <div class="insight-box highlight" style="margin-top:16px">
+                    <span class="insight-icon">🔑</span>
+                    <strong>This is called a Monotonic Property.</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Chapter 13 -->
+          <section class="chapter" id="ch13">
+            <div class="chapter-label">Chapter 13</div>
+            <h2 class="chapter-title">The Golden Questions — How to Recognize Binary Search</h2>
+
+            <div class="golden-questions">
+              <div class="golden-q">
+                <div class="gq-number">?</div>
+                <div class="gq-content">
+                  <h4>Can I eliminate half the possibilities?</h4>
+                  <p>If <strong>No</strong> → Probably not Binary Search<br />If <strong>Yes</strong> → Maybe Binary Search</p>
+                </div>
+              </div>
+              <div class="golden-q">
+                <div class="gq-number">?</div>
+                <div class="gq-content">
+                  <h4>Can I create a pattern like <code>F F F T T T</code> or <code>T T T F F F</code>?</h4>
+                  <p>If <strong>Yes</strong> → Very likely Binary Search</p>
+                </div>
+              </div>
+              <div class="golden-q">
+                <div class="gq-number">?</div>
+                <div class="gq-content">
+                  <h4>Am I looking for a boundary?</h4>
+                  <p>First valid answer, last valid answer, minimum, maximum? If <strong>Yes</strong> → Think Binary Search</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="signal-words">
+              <h3>Problem Keywords That Signal Binary Search</h3>
+              <div class="keyword-grid">
+                <span class="keyword">Minimum possible</span>
+                <span class="keyword">Maximum possible</span>
+                <span class="keyword">Smallest value that...</span>
+                <span class="keyword">Largest value that...</span>
+                <span class="keyword">First occurrence</span>
+                <span class="keyword">Last occurrence</span>
+                <span class="keyword">Search in sorted</span>
+                <span class="keyword">Optimize a value</span>
+              </div>
+            </div>
+
+            <!-- The One Sentence -->
+            <div class="one-sentence-card">
+              <div class="os-label">The One Sentence to Remember Forever</div>
+              <blockquote class="os-quote">
+                Binary Search is not about searching a number.<br />
+                Binary Search is about <strong>finding a boundary</strong> by repeatedly removing half of the remaining possibilities.
+              </blockquote>
+            </div>
+
+            <div class="problems-list">
+              <h3>Problems That Are All the Same Problem</h3>
+              <p class="problems-subtitle">Once you understand boundaries, these all look identical:</p>
+              <div class="problem-items">
+                <div class="problem-item">First occurrence</div>
+                <div class="problem-item">Last occurrence</div>
+                <div class="problem-item">Search Insert Position</div>
+                <div class="problem-item">Rotated Sorted Array</div>
+                <div class="problem-item">Koko Eating Bananas</div>
+                <div class="problem-item">Aggressive Cows</div>
+                <div class="problem-item">Ship Packages in D Days</div>
+                <div class="problem-item">Minimum Speed to Arrive on Time</div>
+              </div>
+              <div class="insight-box" style="margin-top:24px">
+                <span class="insight-icon">🎯</span>
+                <span>They are all asking: <strong>"Where is the boundary?"</strong></span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Navigation -->
+          <div class="chapter-nav-bottom">
+            <a href="../" class="nav-btn">← Back to All Topics</a>
+            <div class="nav-btn disabled">Next Chapter (Coming Soon)</div>
+          </div>
+
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">DSA Hub</span>
+        </div>
+        <p class="footer-text">Built with curiosity and AI conversations.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/chapter.js"></script>
+</body>
+</html>

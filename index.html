@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Learning Hub — Master Algorithms Through Story</title>
+  <meta name="description" content="A curated learning hub for Data Structures & Algorithms, built from real AI conversations. Each topic is a story — not a lecture." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <script>
+    // Apply saved theme before paint to avoid flash
+    (function(){
+      var t = localStorage.getItem('dsa-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <!-- Animated background -->
+  <div class="bg-grid"></div>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <nav class="nav container">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">DSA Hub</span>
+      </div>
+      <div class="nav-links">
+        <a href="#topics">Topics</a>
+        <a href="#about">About</a>
+        <a href="https://github.com" target="_blank" class="btn-nav">GitHub ↗</a>
+        <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle theme">
+          <span class="icon-sun">☀️</span>
+          <span class="icon-moon">🌙</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Learning through conversations
+      </div>
+      <h1 class="hero-title">
+        Learn DSA<br />
+        <span class="gradient-text">the way your brain works</span>
+      </h1>
+      <p class="hero-subtitle">
+        Not lectures. Not dry definitions.<br />
+        Real conversations that take you from <em>confusion</em> to <em>clarity</em>.
+      </p>
+      <div class="hero-actions">
+        <a href="#topics" class="btn-primary">Explore Topics</a>
+        <a href="#about" class="btn-ghost">How it works →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Topics Grid -->
+  <section class="topics-section" id="topics">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Topics</h2>
+        <p class="section-subtitle">Each card is a full conversation. Read it like a story.</p>
+      </div>
+
+      <div class="topics-grid" id="topics-grid">
+
+        <!-- Binary Search Card -->
+        <a href="binary-search/" class="topic-card">
+          <div class="card-glow"></div>
+          <div class="card-header">
+            <div class="card-icon">🔍</div>
+            <div class="card-badge">Beginner Friendly</div>
+          </div>
+          <h3 class="card-title">Binary Search</h3>
+          <p class="card-desc">
+            From "why do we even need this?" to the deeper truth that Binary Search is about finding boundaries, not just numbers.
+          </p>
+          <div class="card-meta">
+            <div class="card-tags">
+              <span class="tag">Searching</span>
+              <span class="tag">O(log n)</span>
+              <span class="tag">Arrays</span>
+            </div>
+            <div class="card-chapters">13 chapters</div>
+          </div>
+          <div class="card-footer">
+            <span class="read-link">Read conversation →</span>
+          </div>
+        </a>
+
+        <!-- Placeholder: More coming soon -->
+        <div class="topic-card topic-card--ghost">
+          <div class="card-header">
+            <div class="card-icon opacity-40">🌲</div>
+          </div>
+          <h3 class="card-title opacity-40">Trees & Recursion</h3>
+          <p class="card-desc opacity-40">Coming soon — the journey from loops to thinking recursively.</p>
+          <div class="coming-soon-badge">Coming Soon</div>
+        </div>
+
+        <div class="topic-card topic-card--ghost">
+          <div class="card-header">
+            <div class="card-icon opacity-40">📊</div>
+          </div>
+          <h3 class="card-title opacity-40">Dynamic Programming</h3>
+          <p class="card-desc opacity-40">Coming soon — why DP is just "smart recursion with memory".</p>
+          <div class="coming-soon-badge">Coming Soon</div>
+        </div>
+
+        <div class="topic-card topic-card--ghost">
+          <div class="card-header">
+            <div class="card-icon opacity-40">🕸️</div>
+          </div>
+          <h3 class="card-title opacity-40">Graphs</h3>
+          <p class="card-desc opacity-40">Coming soon — from maps to algorithms, how graphs model the world.</p>
+          <div class="coming-soon-badge">Coming Soon</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-content">
+          <h2 class="section-title">How it works</h2>
+          <p class="about-text">
+            Every topic here started as a real ChatGPT conversation — crafted to guide a complete beginner through the psychological journey of understanding an algorithm.
+          </p>
+          <p class="about-text">
+            The method is simple: <strong>Problem → Frustration → Observation → Idea → Algorithm.</strong> You don't just learn the code. You understand <em>why</em> the code exists.
+          </p>
+          <div class="about-features">
+            <div class="feature">
+              <span class="feature-icon">💬</span>
+              <span>Conversation format — feels like pair programming</span>
+            </div>
+            <div class="feature">
+              <span class="feature-icon">🧠</span>
+              <span>Psychological approach — connects to how you already think</span>
+            </div>
+            <div class="feature">
+              <span class="feature-icon">🎯</span>
+              <span>Pattern recognition — spot the algorithm in new problems</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-visual">
+          <div class="code-preview">
+            <div class="code-header">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="code-title">binary_search.cpp</span>
+            </div>
+            <pre class="code-body"><code><span class="c-keyword">int</span> <span class="c-func">binarySearch</span>(<span class="c-keyword">vector</span>&lt;<span class="c-keyword">int</span>&gt;&amp; arr, <span class="c-keyword">int</span> target) {
+    <span class="c-keyword">int</span> left = <span class="c-num">0</span>;
+    <span class="c-keyword">int</span> right = arr.<span class="c-func">size</span>() - <span class="c-num">1</span>;
+
+    <span class="c-keyword">while</span> (left &lt;= right) {
+        <span class="c-keyword">int</span> mid = left + (right - left) / <span class="c-num">2</span>;
+
+        <span class="c-keyword">if</span> (arr[mid] == target)
+            <span class="c-keyword">return</span> mid;
+        <span class="c-keyword">else if</span> (arr[mid] &lt; target)
+            left = mid + <span class="c-num">1</span>;
+        <span class="c-keyword">else</span>
+            right = mid - <span class="c-num">1</span>;
+    }
+
+    <span class="c-keyword">return</span> <span class="c-num">-1</span>;
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">DSA Hub</span>
+        </div>
+        <p class="footer-text">Built with curiosity and AI conversations.</p>
+        <p class="footer-text small">Open source · GitHub Pages</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
